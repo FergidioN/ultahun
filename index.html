@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Ulang Tahun 💙</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top, #C6E7FF, #D4F6FF 40%, #FBFBFB 80%);
+      background-image: url('background.jpg'); /* ganti dengan file gambar kamu */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: #333;
+      position: relative;
+      user-select: none;
+    }
+
+    /* ====== LAYER OVERLAY agar gambar lebih lembut ====== */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(198,231,255,0.65), rgba(255,255,255,0.7));
+      z-index: -4;
+    }
+
+    /* ====== BACKGROUND PARTICLES ====== */
+    .bokeh {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: -3;
+    }
+
+    .bokeh span {
+      position: absolute;
+      display: block;
+      width: 25px;
+      height: 25px;
+      background: rgba(255, 255, 255, 0.45);
+      border-radius: 50%;
+      animation: float 12s infinite ease-in-out;
+    }
+
+    .bokeh span:nth-child(odd) { background: rgba(255, 221, 174, 0.45); }
+    .bokeh span:nth-child(even) { background: rgba(182, 237, 255, 0.5); }
+
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 0.8; }
+      50% { transform: translateY(-150px) scale(1.3); opacity: 0.5; }
+      100% { transform: translateY(0) scale(1); opacity: 0.8; }
+    }
+
+    /* ====== TITLE ====== */
+    .header-text {
+      font-size: 2em;
+      font-weight: 700;
+      color: #007acc;
+      text-align: center;
+      margin-bottom: 30px;
+      text-shadow: 0 0 15px rgba(111, 195, 255, 0.6);
+      animation: fadeDown 2s ease forwards;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ====== FOTO UTAMA ====== */
+    .photo2-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 25px;
+      animation: fadeUp 2.5s ease;
+    }
+
+    .photo2 {
+      width: 190px;
+      height: 190px;
+      border-radius: 30px;
+      object-fit: cover;
+      background: #fff;
+      padding: 7px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-drag: none;
+    }
+
+    .photo2:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .photo2.shake {
+      animation: shake 0.9s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(2.5deg); }
+      40% { transform: rotate(-2.5deg); }
+      60% { transform: rotate(2deg); }
+      80% { transform: rotate(-2deg); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ====== SLIDER ====== */
+    .slider-container {
+      width: 92%;
+      max-width: 640px;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 30px;
+      padding: 35px 28px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(15px);
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .slide {
+      opacity: 0;
+      position: absolute;
+      inset: 0;
+      padding: 0 10px;
+      transform: translateY(40px);
+      pointer-events: none;
+      transition: transform 0.8s ease, opacity 0.8s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateY(0);
+      position: relative;
+      pointer-events: auto;
+      z-index: 1;
+    }
+
+    .slide h2 {
+      color: #007acc;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .slide p {
+      font-size: 1.08em;
+      line-height: 1.65em;
+      margin-top: 10px;
+      color: #333;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .slide.active p {
+      animation: textFadeIn 1.8s ease forwards;
+    }
+
+    @keyframes textFadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 25px;
+      object-fit: cover;
+      margin-top: 25px;
+      background: #fff;
+      padding: 6px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+      transition: transform 0.3s ease;
+    }
+
+    .photo:hover { transform: scale(1.05); }
+
+    /* ====== BUTTONS ====== */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 28px;
+    }
+
+    button {
+      background: linear-gradient(90deg, #6FC3FF, #4EA3F1);
+      border: none;
+      color: #fff;
+      padding: 10px 26px;
+      border-radius: 25px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      background: linear-gradient(90deg, #58B8F8, #3A93E4);
+    }
+
+    button:disabled { visibility: hidden; }
+
+    /* ====== LOVE EFFECT ====== */
+    .love {
+      position: absolute;
+      color: #ff6fb5;
+      font-size: 30px;
+      opacity: 0;
+      animation: floatLove 1.5s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatLove {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      50% { transform: translateY(-60px) scale(1.3); opacity: 0.9; }
+      100% { transform: translateY(-120px) scale(1); opacity: 0; }
+    }
+
+    /* ====== FIREWORKS ====== */
+    canvas#fireworks {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 480px) {
+      .header-text { font-size: 1.4em; margin-bottom: 20px; }
+      .photo2 { width: 150px; height: 150px; }
+      .slider-container { padding: 25px; }
+      .photo { width: 130px; height: 130px; }
+      button { font-size: 14px; padding: 8px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bokeh">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <canvas id="fireworks"></canvas>
+
+  <audio id="backsound" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="header-text">Selamat Ulang Tahun Dinooo Kecilll 💙</div>
+
+  <div class="photo2-container">
+    <img src="dino.jpg" alt="Foto Ulang Tahun" class="photo2" id="foto2">
+  </div>
+
+  <div class="slider-container">
+    <div class="slide active">
+      <h2>Selamat Ulang Tahun 💖</h2>
+      <p>Selamatt ulangg tahunn ke 17 sayanggg akuuu!! 🥳💐<br>
+      Wahh dinoo kuningg poloss kesayangann akuuu udaa dewasaa udaa mauu punyaa KTP nihh 😄💙</p>
+    </div>
+
+    <div class="slide">
+      <p>Meskii udaa dewasaa punyaa KTP, dinoo kuningg poloss tetepp teruss jadii adikk keciknyaa pororoo ijoo kelapp kelipp inii 🥰✨</p>
+    </div>
+
+    <div class="slide">
+      <p>Semogaa di ulangg tahunn dinoo ke 17 inii, dinoo selaluu sehatt bahagia sampee kitaa nikahh punyaa cucuu 🫶💍<br>
+      Haruss lebihh banyakk bahagianyaa dari sedihnyaa okee 😉💖</p>
+    </div>
+
+    <div class="slide">
+      <p>Dinoo jugaa gabolee nakall okee 😤<br>
+      Haruss dengerinn sarann nasihatt pororoo yaa~<br>
+      Kaloo capee, libatinn pororoo bikinn pororoo sibukk dengan keluh kesahh kamuu 🥹💞</p>
+    </div>
+
+    <div class="slide">
+      <p>Gabolee nyerahh yaa! Haruss tetepp semangatt gapaii mimpiindann citaa citaa kamuu 😚🌟<br>
+      Pororoo selaluu adaa buat dukungg kamuu sepunuhnyaa 💕 Lovee youuu moree 😘</p>
+    </div>
+    
+    <div class="slide">
+      <p>Buattt hadiahnyaaa lagiii otww sayanggg akuuu 💝 tungguu ajaa yaaa 😚💌<br>
+        Maapp yaa kaloo blomm bisaa ngasii yangg terbaikk masii banyakk kurangggnyaa sayanggg 😞💗</p>
+     </div>
+     
+    <div class="slide">
+      <p>Meskii gituuu pororoo selaluu berusaha buatt teruss jadii yangg terbaikk 😘💪<br>
+        Buktiin kaloo pororoo benerr benerr seriuss sayanggg bangetttt samaa dinooo kuninggg polosss kesayangann akuuu iniii 💛🐣💖</p>
+    </div>
+
+    <div class="slide">
+      <p>Inii potoo dedee bayii kesayangan yangg poloss inii 🥺💛</p>
+      <img src="foto.jpg" alt="Foto Kenangan" class="photo" id="foto">
+    </div>
+
+    <div class="controls">
+      <button id="prevBtn">Sebelumnya</button>
+      <button id="nextBtn">Selanjutnya</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const backsound = document.getElementById('backsound');
+    const foto = document.getElementById('foto');
+    const foto2 = document.getElementById('foto2');
+    let current = 0;
+    let started = false;
+    let holdInterval;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === slides.length - 1;
+    }
+
+    function startMusic() {
+      if (!started) {
+        backsound.play().catch(err => console.log("Autoplay diblokir:", err));
+        started = true;
+      }
+    }
+
+    nextBtn.addEventListener('click', () => {
+      startMusic();
+      if (current < slides.length - 1) {
+        current++;
+        showSlide(current);
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      startMusic();
+      if (current > 0) {
+        current--;
+        showSlide(current);
+      }
+    });
+
+    function addShakeEffect(el) {
+      el.addEventListener('click', () => {
+        el.classList.remove('shake');
+        void el.offsetWidth;
+        el.classList.add('shake');
+      });
+    }
+    addShakeEffect(foto2);
+    addShakeEffect(foto);
+
+    function createLove(x, y) {
+      const love = document.createElement('div');
+      love.className = 'love';
+      love.innerHTML = '❤️';
+      love.style.left = x + 'px';
+      love.style.top = y + 'px';
+      love.style.transform = `translateX(${(Math.random() - 0.5) * 60}px)`;
+      love.style.fontSize = `${25 + Math.random() * 15}px`;
+      document.body.appendChild(love);
+      setTimeout(() => love.remove(), 1500);
+    }
+
+    function spawnLoves(e) {
+      const rect = foto.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      for (let i = 0; i < 6; i++) {
+        createLove(x + Math.random() * 50 - 25, y + Math.random() * 30 - 15);
+      }
+    }
+
+    foto.addEventListener('mousedown', () => {
+      holdInterval = setInterval(spawnLoves, 300);
+    });
+    foto.addEventListener('mouseup', () => clearInterval(holdInterval));
+    foto.addEventListener('mouseleave', () => clearInterval(holdInterval));
+    foto.addEventListener('touchstart', () => {
+      holdInterval = setInterval(spawnLoves, 300);
+    });
+    foto.addEventListener('touchend', () => clearInterval(holdInterval));
+
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function createFirework(x, y) {
+      const colors = ['#6FC3FF', '#FFDDAE', '#B3E8FF', '#E0B0FF'];
+      for (let i = 0; i < 30; i++) {
+        particles.push({
+          x, y,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          radius: Math.random() * 2 + 1,
+          angle: Math.random() * Math.PI * 2,
+          speed: Math.random() * 4 + 1,
+          alpha: 1
+        });
+      }
+    }
+
+    function drawFireworks() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, i) => {
+        p.x += Math.cos(p.angle) * p.speed;
+        p.y += Math.sin(p.angle) * p.speed;
+        p.alpha -= 0.015;
+        if (p.alpha <= 0) particles.splice(i, 1);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${hexToRgb(p.color)},${p.alpha})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(drawFireworks);
+    }
+
+    function hexToRgb(hex) {
+      const bigint = parseInt(hex.slice(1), 16);
+      return `${(bigint >> 16) & 255}, ${(bigint >> 8) & 255}, ${bigint & 255}`;
+    }
+
+    foto2.addEventListener('click', () => {
+      const rect = foto2.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      createFirework(x, y);
+    });
+
+    drawFireworks();
+  </script>
+</body>
+</html>
